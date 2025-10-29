@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Checkout</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="form-container">
+        <h1 class="form-title">Complete Your Purchase</h1>
+        <p>You are buying: <strong th:text="${fsp.product.name}">Product Name</strong></p>
+
+        <form th:action="@{/order/place}" th:object="${order}" method="POST" class="checkout-form">
+            
+            <input type="hidden" name="fspId" th:value="${fsp.fspId}" />
+
+            <h2>Shipping Details</h2>
+            <div class="form-group">
+                <label for="customerName">Full Name:</label>
+                <input type="text" id="customerName" th:field="*{customerName}" required />
+            </div>
+            <div class="form-group">
+                <label for="phoneNumber">Phone Number:</label>
+                <input type="tel" id="phoneNumber" th:field="*{phoneNumber}" required />
+            </div>
+            <div class="form-group">
+                <label for="shippingAddress">Full Address:</label>
+                <textarea id="shippingAddress" th:field="*{shippingAddress}" rows="3" required></textarea>
+            </div>
+
+            <h2>Order Details</h2>
+            <div class="form-group">
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" th:field="*{quantity}" value="1" min="1" th:max="${fsp.stockQuantity}" required />
+                <small>Max available: <span th:text="${fsp.stockQuantity}"></span></Sall>
+            </div>
+
+            <h2>Payment Method</h2>
+            <div class="radio-group">
+                <label>
+                    <input type="radio" th:field="*{paymentMethod}" value="COD" checked>
+                    <span>Cash on Delivery (COD)</span>
+                </label>
+                <label>
+                    <input type="radio" th:field="*{paymentMethod}" value="Online">
+                    <span>Online Payment (Not Implemented)</span>
+                </label>
+            </div>
+
+            <button type="submit" class="buy-button-large">
+                <span>Place Order Now</span>
+                <span class="arrow">→</span>
+            </button>
+
+        </form>
+    </div>
+</body>
+</html>

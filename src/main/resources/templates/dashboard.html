@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Flash Sale Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="header-main">
+        <h1>Flash Sale Dashboard</h1>
+        <p>Don't miss out on these limited-time deals!</p>
+    </div>
+
+    <div class="container">
+        <div th:each="sale : ${sales}" class="sale-card-large">
+            
+            <div class="sale-card-header">
+                <div class="sale-title" th:text="${sale.title}">
+                    Cyber Monday Super Sale!
+                </div>
+                <div class="sale-status" 
+                     th:text="${sale.status}" 
+                     th:classappend="${sale.status}">
+                    Active
+                </div>
+            </div>
+            
+            <p class="sale-time">
+                <strong>Starts:</strong> <span th:text="${#temporals.format(sale.startTime, 'MMM dd, h:mm a')}"></span>
+                <br>
+                <strong>Ends:</strong> <span th:text="${#temporals.format(sale.endTime, 'MMM dd, h:mm a')}"></span>
+            </p>
+
+            <a class="sale-button-large" th:href="@{/flashsales/{id}(id=${sale.saleId})}">
+                <span>View All Deals</span>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

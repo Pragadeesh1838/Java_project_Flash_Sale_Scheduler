@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order Confirmed!</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="confirmation-container">
+        <div class="confirmation-box">
+            <div class="conf-icon">🎉</div>
+            <h1 class="conf-title">Order Confirmed!</h1>
+            
+            <p class="conf-message">
+                Thank you, <strong th:text="${order.customerName}">Customer</strong>!
+                Your product will be delivered to your address soon!!
+            </p>
+
+            <div class="conf-details">
+                <h2>Order Summary</h2>
+                <p>
+                    <strong>Product:</strong>
+                    <span th:text="${order.flashSaleProduct.product.name}">Product Name</span>
+                </p>
+                <p>
+                    <strong>Quantity:</strong>
+                    <span th:text="${order.quantity}">1</span>
+                </p>
+                <p>
+                    <strong>Total Amount:</strong>
+                    <span class="conf-price" th:text="'₹' + ${#numbers.formatDecimal(order.totalAmount, 1, 'COMMA', 2, 'POINT')}">
+                        ₹749.99
+                    </span>
+                </p>
+                <p>
+                    <strong>Address:</strong>
+                    <span th:text="${order.shippingAddress}">Your Address</span>
+                </p>
+                <p>
+                    <strong>Payment:</strong>
+                    <span th:text="${order.paymentMethod}">COD</span>
+                </p>
+            </div>
+
+            <a th:href="@{/dashboard}" class="buy-button-large">
+                <span>Continue Shopping</span>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

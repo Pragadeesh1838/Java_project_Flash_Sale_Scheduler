@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    </head>
+<body>
+
+    <nav th:fragment="navbar" class="main-navbar">
+        <div class="navbar-container">
+            <a class="navbar-brand" th:href="@{/dashboard}">
+                ⚡️ Panda Sales
+            </a>
+            <div class="navbar-links">
+                <a th:href="@{/dashboard}">Home</a>
+                <a th:href="@{/history}">Order History</a>
+                <a href="#">Welcome, customer</a>
+            </div>
+        </div>
+    </nav>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${sale.title}">Sale Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="header-bar">
+        <h1 th:text="${sale.title}">Sale Title</h1>
+    </div>
+
+    <div class="product-grid-container">
+        
+        <div th:each="fsp : ${products}" class="product-card">
+            
+            <a class="product-card-link" th:href="@{/products/{fspId}(fspId=${fsp.fspId})}">
+                
+                <div class="product-image-container">
+                    <img th:src="${fsp.product.imageUrl}" alt="Product Image" />
+                </div>
+
+                <div class="product-info-container">
+                    <div class="product-name" th:text="${fsp.product.name}">
+                        Product Name
+                    </div>
+                    
+                    <div class="price-container">
+                        <span class="discounted-price" 
+                              th:text="'₹' + ${#numbers.formatDecimal(fsp.discountedPrice, 1, 'COMMA', 2, 'POINT')}">
+                            ₹19.99
+                        </span>
+                        <span class="original-price" 
+                              th:text="'₹' + ${#numbers.formatDecimal(fsp.product.price, 1, 'COMMA', 2, 'POINT')}">
+                            ₹24.99
+                        </span>
+                    </div>
+
+                    <div class="discount-badge"
+                         th:with="discount=${(fsp.product.price - fsp.discountedPrice) / fsp.product.price * 100}"
+                         th:text="'-' + ${#numbers.formatInteger(discount, 0)} + '%'">
+                        -30%
+                    </div>
+                    
+                    <div class="stock-info">
+                        Only <span th:text="${fsp.stockQuantity}">50</span> pieces remaining!
+                    </div>
+                </div>
+            </a>
+            
+            <a th:href="@{/buy/{fspId}(fspId=${fsp.fspId})}" class="buy-button">
+                <span>Buy Now</span>
+                <span>+</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

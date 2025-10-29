@@ -1,0 +1,496 @@
+/*
+=================================
+GLOBAL STYLES & 3D/COLOURFUL THEME
+=================================
+*/
+
+/* Use the new Poppins font */
+body {
+    font-family: 'Poppins', -apple-system, sans-serif;
+    /* Colourful Gradient Background */
+    background: linear-gradient(135deg, #f5f7fa 0%, #d8e2ec 100%);
+    margin: 0;
+    padding-bottom: 50px; /* Add padding at bottom */
+    color: #333;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+h1, h2, h3 {
+    color: #1a2b4a;
+    font-weight: 700;
+}
+
+/* Define a "perspective" for 3D effects on cards */
+.container,
+.product-grid-container {
+    perspective: 1500px;
+}
+
+/*
+=================================
+REUSABLE NAVBAR (from fragments.html)
+=================================
+*/
+.main-navbar {
+    background: #ffffff;
+    padding: 16px 32px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 30px;
+}
+
+.navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand {
+    font-size: 1.5em;
+    font-weight: 700;
+    /* Gradient text */
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text; /* <-- FIX 1 */
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+}
+
+.navbar-links a {
+    margin-left: 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.navbar-links a:hover {
+    color: #007bff;
+}
+
+/*
+=================================
+REUSABLE "BUY" BUTTONS
+=================================
+*/
+.buy-button-large, .buy-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #0d6efd 0%, #0a58ca 100%);
+    color: #ffffff;
+    padding: 14px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1em;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    border: none; /* For form button */
+    cursor: pointer; /* For form button */
+}
+
+.buy-button-large:hover, .buy-button:hover {
+    background: linear-gradient(90deg, #0a58ca 0%, #0d6efd 100%);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.5);
+    transform: translateY(-3px);
+}
+
+.buy-button-large .arrow, .buy-button span:last-child {
+    font-size: 1.5em;
+    line-height: 1;
+    transition: transform 0.2s ease;
+}
+
+.buy-button-large:hover .arrow, .buy-button:hover span:last-child {
+    transform: translateX(5px);
+}
+
+/*
+=================================
+DASHBOARD PAGE (dashboard.html)
+=================================
+*/
+.header-main { text-align: center; margin-bottom: 40px; }
+.header-main h1 { font-size: 2.5em; color: #2a3b47; margin-bottom: 8px; }
+.header-main p { font-size: 1.1em; color: #555; }
+
+.container { max-width: 900px; margin: 0 auto; }
+
+.sale-card-large {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    padding: 32px;
+    transition: all 0.4s ease;
+    transform: rotateX(0) rotateY(0); /* Start flat */
+}
+
+/* "3D Animatic" Hover Effect */
+.sale-card-large:hover {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15);
+    transform: rotateX(5deg) rotateY(-5deg) scale(1.03);
+}
+
+.sale-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sale-title {
+    font-size: 2em;
+    font-weight: 700;
+    background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text; /* <-- FIX 2 */
+    -webkit-text-fill-color: transparent;
+}
+.sale-status { font-weight: 600; font-size: 0.9em; padding: 6px 12px; border-radius: 20px; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; }
+.sale-status.Active { background-color: #198754; }
+.sale-status.Scheduled { background-color: #ffc107; color: #333; }
+.sale-status.Completed { background-color: #6c757d; }
+.sale-time { font-size: 1em; color: #444; line-height: 1.6; margin-bottom: 24px; border-left: 3px solid #007bff; padding-left: 12px; }
+
+
+/*
+=================================
+PRODUCT LIST PAGE (sale-details.html)
+=================================
+*/
+.header-bar { text-align: center; margin: 0 auto 30px auto; }
+.header-bar h1 { font-size: 2.2em; }
+.product-grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+
+.product-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    transform-style: preserve-3d; /* Enable 3D */
+}
+
+/* This is the 3D link area */
+.product-card-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    transform: translateZ(0); /* Fixes stacking */
+}
+
+/* "3D Animatic" Hover Effect */
+.product-card:hover {
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    transform: rotateY(-10deg) scale(1.05);
+}
+.product-image-container {
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background-color: #f0f0f0; /* ADD THIS - light grey background */
+}
+.product-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* CHANGE THIS */
+    transition: transform 0.3s ease;
+}.product-card:hover .product-image-container img { transform: scale(1.05); }
+
+.product-info-container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    position: relative; /* For discount badge */
+}
+
+.product-name { font-size: 1.3em; font-weight: 600; color: #222; margin-bottom: 12px; }
+.price-container { margin-bottom: 12px; display: flex; align-items: baseline; gap: 10px; }
+.original-price { font-size: 1em; color: #999; text-decoration: line-through; }
+.discounted-price { font-size: 1.6em; font-weight: 700; color: #d9534f; /* Red sale price */ }
+
+.discount-badge {
+    position: absolute;
+    top: -35px; /* Sits on top of the info container */
+    right: 20px;
+    background: linear-gradient(135deg, #f09819 0%, #ed6e02 100%);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(240, 152, 25, 0.4);
+}
+
+.stock-info {
+    font-size: 0.9em;
+    color: #555;
+    margin-top: auto; /* Pushes to bottom */
+    padding-top: 10px;
+}
+.stock-info span { font-weight: 700; color: #d9534f; }
+
+.buy-button {
+    /* Styles are inherited from global */
+    margin: 0 20px 20px 20px; /* Add margin to button */
+    flex-shrink: 0; /* Prevent button from shrinking */
+    background: linear-gradient(90deg, #198754 0%, #157347 100%);
+    box-shadow: 0 4px 15px rgba(25, 135, 84, 0.3);
+}
+.buy-button:hover {
+    background: linear-gradient(90deg, #157347 0%, #198754 100%);
+    box-shadow: 0 6px 20px rgba(25, 135, 84, 0.5);
+}
+
+/*
+=================================
+PRODUCT DETAIL PAGE (product-detail.html)
+=================================
+*/
+.detail-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    display: flex;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+    gap: 20px;
+}
+
+.detail-image-panel {
+    flex: 1;
+    min-width: 40%;
+    /* 3D "tilt" effect */
+    transform: rotateY(-5deg) scale(1.05);
+    transition: transform 0.5s ease;
+}
+.detail-image-panel:hover { transform: rotateY(0deg) scale(1); }
+.detail-image-panel img { width: 100%; height: 100%; object-fit: cover; }
+
+.detail-info-panel {
+    flex: 1.5;
+    padding: 40px;
+}
+.detail-info-panel h1 { font-size: 2.5em; margin-bottom: 5px; }
+.detail-category { font-size: 1.1em; color: #555; margin-bottom: 20px; }
+
+.detail-price-box {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.detail-discount-price { font-size: 2.2em; font-weight: 700; color: #d9534f; }
+.detail-original-price { font-size: 1.2em; color: #999; text-decoration: line-through; }
+.detail-discount-badge {
+    background: #d9534f;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.detail-stock-info {
+    font-size: 1.1em;
+    color: #d9534f;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.detail-specs { margin-bottom: 30px; }
+.detail-specs h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 15px; }
+.detail-specs ul { list-style: none; padding-left: 0; }
+.detail-specs li {
+    background: #f8f9fa;
+    margin-bottom: 8px;
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+/*
+=================================
+CHECKOUT FORM PAGE (buy-form.html)
+=================================
+*/
+.form-container {
+    max-width: 700px;
+    margin: 20px auto;
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+.form-title { text-align: center; margin-bottom: 20px; }
+.form-container p { text-align: center; font-size: 1.1em; margin-bottom: 30px; }
+
+.checkout-form h2 {
+    font-size: 1.3em;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 8px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="number"],
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box; /* Fixes padding issue */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 8px rgba(0,123,255,0.2);
+    outline: none;
+}
+.form-group small { color: #555; margin-top: 5px; }
+
+/* Radio Button Styling */
+.radio-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 25px; }
+.radio-group label {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.radio-group label:hover { background: #f8f9fa; }
+.radio-group input[type="radio"] {
+    margin-right: 12px;
+    width: 20px;
+    height: 20px;
+    accent-color: #007bff; /* Colourful check */
+}
+.radio-group input[type="radio"]:checked + span {
+    font-weight: 600;
+    color: #007bff;
+}
+
+/*
+=================================
+CONFIRMATION PAGE (order-confirmation.html)
+=================================
+*/
+.confirmation-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.confirmation-box {
+    max-width: 600px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    /* 3D "pop" animation */
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.conf-icon {
+    font-size: 4em;
+    /* "Wiggle" animation */
+    animation: wiggle 1.5s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-15deg); }
+    75% { transform: rotate(15deg); }
+}
+
+.conf-title {
+    font-size: 2.5em;
+    background: linear-gradient(90deg, #198754 0%, #1e8e3e 100%);
+    -webkit-background-clip: text;
+    background-clip: text; /* <-- FIX 3 */
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+}
+.conf-message {
+    font-size: 1.2em;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+.conf-details {
+    text-align: left;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+.conf-details h2 { text-align: center; margin-top: 0; margin-bottom: 20px; }
+.conf-details p { margin-bottom: 12px; font-size: 1.1em; }
+.conf-price { font-weight: 700; font-size: 1.1em; color: #d9534f; }
+
+/*
+=================================
+HISTORY PAGE (history.html)
+=================================
+*/
+.history-container {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.history-empty { text-align: center; padding: 40px; }
+.history-card {
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.history-card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transform: scale(1.02);
+}
+.history-card-image {
+    width: 150px;
+    height: 100%;
+    flex-shrink: 0;
+}
+.history-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.history-card-details { padding: 25px; flex-grow: 1; }
+.history-card-details h2 { margin-top: 0; margin-bottom: 15px; }
+.history-card-details p { margin-bottom: 8px; color: #555; }
+.history-price { font-weight: 700; color: #333; }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order History</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div th:replace="~{fragments :: navbar}"></div>
+
+    <div class="header-main">
+        <h1>Your Order History</h1>
+    </div>
+
+    <div class="history-container">
+        
+        <div th:if="${orders.isEmpty()}" class="history-empty">
+            <h2>You haven't purchased anything yet.</h2>
+            <a th:href="@{/dashboard}" class="buy-button-large">
+                <span>Find Some Deals!</span>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+        <div th:each="order : ${orders}" class="history-card">
+            <div class="history-card-image">
+                <img th:src="${order.flashSaleProduct.product.imageUrl}" alt="Product Image" />
+            </div>
+            <div class="history-card-details">
+                <h2 th:text="${order.flashSaleProduct.product.name}">Product Name</h2>
+                <p>
+                    <strong>Order ID:</strong> #<span th:text="${order.orderId}">1001</span>
+                </p>
+                <p>
+                    <strong>Date:</strong>
+                    <span th:text="${#temporals.format(order.orderDate, 'MMM dd, yyyy')}">Oct 26, 2025</span>
+                </p>
+                <p>
+                    <strong>Quantity:</strong>
+                    <span th:text="${order.quantity}">1</span>
+                </p>
+                <p>
+                    <strong>Total Paid:</strong>
+                    <span class="history-price" th:text="'₹' + ${#numbers.formatDecimal(order.totalAmount, 1, 'COMMA', 2, 'POINT')}">
+                        ₹749.99
+                    </span>
+                </p>
+                <p>
+                    <strong>Shipped to:</strong>
+                    <span th:text="${order.shippingAddress}">Your Address</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

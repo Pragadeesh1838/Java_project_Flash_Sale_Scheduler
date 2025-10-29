@@ -1,0 +1,258 @@
+### Create a new Flash Sale
+POST http://localhost:8080/api/flashsales
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "title": "Panda's Mega Tech Sale!",
+  "startTime": "2025-10-26T16:00:00.000",
+  "endTime": "2025-10-30T23:00:00.000",
+  "status": "Active"
+}
+
+### ==================================
+### 1. CREATE ALL PRODUCTS
+### ==================================
+
+### HP VICTUS
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "HP Victus",
+  "category": "Laptops",
+  "price": 75000.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/hpvictus.jpeg"
+}
+
+### DELL
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "DELL",
+  "category": "Laptops",
+  "price": 39999.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/dell.jpeg"
+}
+
+### ACER
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "ACER",
+  "category": "Laptops",
+  "price": 49999.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/acer.jpeg"
+}
+
+### APPLE
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "APPLE",
+  "category": "Laptops",
+  "price": 99999.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/apple.jpeg"
+}
+
+### LENOVO
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "LENOVO",
+  "category": "Laptops",
+  "price": 34999.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/lenovo.jpeg"
+}
+
+### Redmi
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "Redmi",
+  "category": "Mobiles",
+  "price": 109999.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/redmi.jpeg"
+}
+
+### Realme
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "Realme",
+  "category": "Mobiles",
+  "price": 49999.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/realme1.jpeg"
+}
+
+### Samsung
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "Samsung",
+  "category": "Mobiles",
+  "price": 135499.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/samsung.jpeg"
+}
+
+### Iphone
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "Iphone",
+  "category": "Mobiles",
+  "price": 189999.00,
+  "stockQuantity": 500,
+  "imageUrl": "/images/iphone.jpeg"
+}
+
+### Mouse1 (Gaming)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "Gaming Mouse",
+  "category": "Mice",
+  "price": 1000.00,
+  "stockQuantity": 2000,
+  "imageUrl": "/images/mouse1.jpeg"
+}
+
+### Mouse2 (Normal)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "Normal Mouse",
+  "category": "Mice",
+  "price": 10.00,
+  "stockQuantity": 2000,
+  "imageUrl": "/images/mouse2.jpeg"
+}
+
+### Mouse3 (Transparent)
+POST http://localhost:8080/api/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{
+  "name": "Transparent Mouse",
+  "category": "Mice",
+  "price": 1200.00,
+  "stockQuantity": 2000,
+  "imageUrl": "/images/mouse3.jpeg"
+}
+### ==================================
+### 2. ADD ALL PRODUCTS TO SALE (saleId: 1)
+### ==================================
+
+### Add HP (productId: 1)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 1 }, "discountedPrice": 41250.00, "stockQuantity": 500 }
+
+### Add DELL (productId: 2)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 2 }, "discountedPrice": 27999.30, "stockQuantity": 500 }
+
+### Add ACER (productId: 3)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 3 }, "discountedPrice": 34999.30, "stockQuantity": 500 }
+
+### Add APPLE (productId: 4)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 4 }, "discountedPrice": 74999.25, "stockQuantity": 500 }
+
+### Add LENOVO (productId: 5)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 5 }, "discountedPrice": 31499.10, "stockQuantity": 500 }
+
+### Add Redmi (productId: 6)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 6 }, "discountedPrice": 76999.30, "stockQuantity": 500 }
+
+### Add Realme (productId: 7)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 7 }, "discountedPrice": 37499.25, "stockQuantity": 500 }
+
+### Add Samsung (productId: 8)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 8 }, "discountedPrice": 94849.30, "stockQuantity": 500 }
+
+### Add iPhone (productId: 9)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 9 }, "discountedPrice": 132999.30, "stockQuantity": 500 }
+
+### Add Gaming Mouse (productId: 10)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 10 }, "discountedPrice": 330.00, "stockQuantity": 2000 }
+
+### Add Normal Mouse (productId: 11)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 11 }, "discountedPrice": 10.00, "stockQuantity": 2000 }
+
+### Add Transparent Mouse (productId: 12)
+POST http://localhost:8080/api/flashsales/1/products
+Content-Type: application/json
+Authorization: Basic admin:adminpass
+
+{ "product": { "productId": 12 }, "discountedPrice": 540.00, "stockQuantity": 2000 }
